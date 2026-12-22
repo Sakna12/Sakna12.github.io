@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d6249">
+<meta name="description" content="تقديم شكوى أو بلاغ عن إعلان في سكنى ومتابعتها برقمها.">
+<title>الشكاوى والبلاغات – سكنى</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="docpage">
+
+<div class="topbar"><div class="wrap topin">
+<a class="brand" href="index.html"><span class="logo" aria-hidden="true">س</span>سكنى</a>
+<a class="login" href="index.html">الموقع</a>
+</div></div>
+
+<main class="wrap doc">
+<h1 class="ptitle">الشكاوى والبلاغات</h1>
+<p class="psub">بدون حساب. تستلم رقماً لشكواك وتتابع به الإجراءات.</p>
+<form class="box" id="cForm" novalidate><h2>شكوى جديدة</h2>
+<div class="fgrid">
+<label class="fld wide">نوع الشكوى<select id="cKind"></select></label>
+<label class="fld wide" id="wAd"><span>رقم الإعلان <b class="req" id="cAdReq">*</b></span><input id="cAd" inputmode="numeric" maxlength="12" placeholder="تجده في «بيانات الإعلان»"></label>
+<label class="fld wide"><span>اشرح المشكلة <b class="req">*</b></span><textarea id="cText" rows="4" maxlength="2000"></textarea></label>
+<label class="fld"><span>اسمك <b class="req">*</b></span><input id="cName" maxlength="60" autocomplete="name"></label>
+<label class="fld"><span>رقم جوالك <b class="req">*</b></span><input id="cPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx"></label>
+</div>
+<p class="hint">لا نخبر المعلن بهوية من اشتكى. كيف نستخدم بياناتك في <a href="privacy.html">سياسة الخصوصية</a>.</p>
+<div class="act"><button class="ok" id="cSend">أرسل الشكوى</button></div>
+</form>
+
+<section class="box" id="cDone" hidden><h2>وصلت شكواك</h2><p>رقم الشكوى: <b><bdi id="cRef"></bdi></b></p><p>احتفظ بالرقم، فهو مع جوالك طريقتك لمتابعة الشكوى.</p><div class="logobtns"><button class="pill" id="cNew">شكوى أخرى</button></div></section>
+
+<form class="box" id="tForm" novalidate><h2>متابعة شكوى</h2>
+<div class="fgrid">
+<label class="fld">رقم الشكوى<input id="tRef" inputmode="numeric" maxlength="14" placeholder="2612-123456"></label>
+<label class="fld">رقم الجوال<input id="tPhone" type="tel" inputmode="tel" placeholder="05xxxxxxxx"></label>
+</div>
+<div class="act"><button class="ok" id="tSend">اعرض الحالة</button></div>
+<div id="tOut" aria-live="polite"></div>
+</form>
+
+<section class="box"><h2>إذا تعرضت لاحتيال</h2>
+<p>أبلغ البنك والجهات الأمنية فوراً ولا تنتظر ردنا، ثم قدّم شكوى برقم الإعلان لنراجعه.</p>
+</section>
+</main>
+
+<nav class="legal" aria-label="صفحات سكنى"><a href="about.html">من نحن</a><a href="contact.html">تواصل معنا</a><a href="complaints.html" aria-current="page">الشكاوى والبلاغات</a><a href="privacy.html">سياسة الخصوصية</a><a href="terms.html">الشروط والأحكام</a><a href="ip.html">الملكية الفكرية</a></nav>
+
+<div class="toast" id="toast" popover="manual" role="status"></div>
+
+<script src="js/vendor/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/places.js"></script>
+<script src="js/data.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/db.js"></script>
+<script src="js/complaints.js"></script>
+</body>
+</html>

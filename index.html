@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d6249">
+<title>سكنى – سوق العقار</title>
+<meta name="description" content="إعلانات عقارية للبيع والإيجار، ومكاتب ومسوّقون وملاك في كل مناطق السعودية.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="سكنى">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:title" content="سكنى – سوق العقار">
+<meta property="og:description" content="إعلانات عقارية للبيع والإيجار، ومكاتب ومسوّقون وملاك في كل مناطق السعودية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="سكنى">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="topbar"><div class="wrap topin">
+<a class="brand" href="#" id="home"><span class="logo" aria-hidden="true">س</span>سكنى</a>
+<button class="login" id="loginBtn">سجّل كمعلن</button>
+</div></div>
+
+<header class="hero" id="heroBody"><div class="wrap">
+<h1>عقارك القادم <em>بين يديك</em></h1>
+<p>إعلانات عقارية للبيع والإيجار، ومكاتب ومسوّقون وملاك في كل مناطق السعودية.</p>
+<div class="seg" id="seg" role="tablist"><button role="tab" data-deal="sale" aria-selected="true">بيع</button><button role="tab" data-deal="rent" aria-selected="false">إيجار</button></div>
+<form class="search" id="searchForm" role="search">
+<label class="sbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="ابحث بالحي، المحافظة، أو نوع العقار" aria-label="بحث"></label>
+<button class="sbtn" type="submit">بحث</button>
+</form>
+</div></header>
+
+<div class="strip" id="catsWrap"><div class="stripin"><button class="sarrow prev" id="catsPrev" aria-label="الأقسام السابقة" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><div class="cats" id="cats" role="tablist"></div><button class="sarrow next" id="catsNext" aria-label="المزيد من الأقسام" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button></div></div>
+
+<main class="wrap" id="exploreView">
+<section class="filters" aria-label="الفلاتر">
+<div class="fgrid">
+<label class="fld">الدولة<select id="country"><option>المملكة العربية السعودية</option></select></label>
+<label class="fld">المنطقة<select id="region"></select></label>
+<label class="fld">المحافظة<select id="city"></select></label>
+<label class="fld">الحي<select id="dist"></select></label>
+</div>
+<div class="fgrid more" id="more" hidden>
+<label class="fld">السعر من (ريال)<input id="pMin" type="number" inputmode="numeric" min="0" placeholder="الأدنى"></label>
+<label class="fld">السعر إلى (ريال)<input id="pMax" type="number" inputmode="numeric" min="0" placeholder="الأعلى"></label>
+<label class="fld">المساحة من (م²)<input id="aMin" type="number" inputmode="numeric" min="0" placeholder="الأدنى"></label>
+<label class="fld">المساحة إلى (م²)<input id="aMax" type="number" inputmode="numeric" min="0" placeholder="الأعلى"></label>
+</div>
+<div class="frow">
+<button type="button" class="pill" id="moreBtn" aria-expanded="false" aria-controls="more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h8M17 7h3M4 17h3M12 17h8"/><circle cx="14.5" cy="7" r="2.5"/><circle cx="9.5" cy="17" r="2.5"/></svg>السعر والمساحة</button>
+<button type="button" class="pill" id="saveSearch" aria-pressed="false"></button>
+</div>
+</section>
+<h2 class="sr">نتائج البحث</h2>
+<div class="bar" id="results"><span id="count" aria-live="polite"></span><div class="vsw" role="group" aria-label="طريقة العرض"><button id="asList" aria-pressed="true">قائمة</button><button id="asMap" aria-pressed="false">خريطة</button></div><select id="sort" aria-label="الترتيب"><option value="new">الأحدث</option><option value="low">السعر: الأقل</option><option value="high">السعر: الأعلى</option></select></div>
+<div class="grid" id="list"></div>
+<div id="mapWrap" hidden><div class="listmap" id="mapList" dir="ltr"></div><p class="hint" id="mapNote"></p></div>
+<p class="hint credit">أسماء الأحياء: © مساهمو <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></p>
+</main>
+
+<main class="wrap" id="favView" hidden>
+<h1 class="ptitle">المفضلة</h1>
+<div id="alertBox"></div>
+<div id="cmpBox"></div>
+<p class="psub" id="favCount"></p>
+<div class="grid" id="favList"></div>
+<div id="recentBox"></div>
+</main>
+
+<main class="wrap" id="dirView" hidden>
+<div id="dirList">
+<h1 class="ptitle" id="dirTitle"></h1><p class="psub" id="dirSub"></p>
+<div class="dtools"><div class="kinds" id="dirKinds" role="tablist"></div><div class="dplace"><label class="fld">المنطقة<select id="dirRegion"></select></label><label class="fld">المحافظة<select id="dirCity"></select></label></div></div>
+<div class="grid" id="dirGrid"></div>
+</div>
+<div id="dirDetail" hidden>
+<button class="back" id="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>رجوع</button>
+<div id="dirHead"></div>
+<div id="dirMap"></div>
+<div id="dirRev"></div>
+<h3 class="h3" id="dirCount"></h3>
+<div class="grid" id="dirItems"></div>
+<div id="dirMore"></div>
+</div>
+</main>
+
+<main class="wrap" id="accView" hidden></main>
+<input type="file" id="picFile" accept="image/*" hidden>
+
+<main class="wrap" id="adView" hidden></main>
+
+<nav class="legal" aria-label="صفحات سكنى"><a href="about.html">من نحن</a><a href="contact.html">تواصل معنا</a><a href="complaints.html">الشكاوى والبلاغات</a><a href="privacy.html">سياسة الخصوصية</a><a href="terms.html">الشروط والأحكام</a><a href="ip.html">الملكية الفكرية</a></nav>
+
+<nav class="tabs" aria-label="التنقل">
+<button data-view="explore"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.8 8.2l-2.2 5.4-5.4 2.2 2.2-5.4z"/></svg><span>استكشف</span></button>
+<button data-view="fav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg><span>المفضلة</span></button>
+<button data-view="offices" class="center"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4h9v17M15 9h4v12M3 21h18M9 8h3M9 12h3M9 16h3"/></svg></i><span>مكاتب العقار</span></button>
+<button data-view="companies" class="center"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10l6-3v14M11 21V3l8 4v14M14 9h2M14 13h2M14 17h2M8 12v0M8 16v0"/></svg></i><span>الشركات والمشاريع</span></button>
+<button data-view="people"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.300-5.500 6.500-5.500s5.700 1.900 6.500 5.500M16 4.700a3.500 3.500 0 0 1 0 6.600M18 14.900c1.900.8 3 2.500 3.500 5.100"/></svg><span>المسوقين والملاك</span></button>
+<button data-view="account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.500 21c.7-4 3.700-6.500 7.500-6.500s6.800 2.500 7.500 6.500"/></svg><span>حسابي</span></button>
+</nav>
+
+<dialog class="modal" id="dlg" aria-labelledby="dlgTitle">
+<h2 id="dlgTitle">أضف إعلانك</h2>
+<p class="hint">الخانات التي عليها <b class="req">*</b> مطلوبة.</p>
+
+<fieldset><legend>بيانات الإعلان</legend><div class="fgrid">
+<label class="fld">نوع الإعلان<select id="fDeal"><option value="sale">عقار للبيع</option><option value="rent">عقار للإيجار</option></select></label>
+<label class="fld">القسم<select id="fCat"></select></label>
+<label class="fld wide"><span>عنوان الإعلان <b class="req">*</b></span><input id="fTitle" maxlength="90" placeholder="مثال: فيلا حديثة حي النرجس"></label>
+<label class="fld"><span>المساحة (م²) <b class="req">*</b></span><input id="fArea" type="number" inputmode="numeric" min="1"></label>
+<label class="fld"><span><span id="fPriceLbl">السعر (ريال)</span> <b class="req">*</b></span><input id="fPrice" type="number" inputmode="numeric" min="1"></label>
+<label class="fld" id="wRooms">عدد الغرف<input id="fRooms" type="number" inputmode="numeric" min="0"></label>
+<label class="fld" id="wBaths">دورات المياه<input id="fBaths" type="number" inputmode="numeric" min="0"></label>
+<label class="fld wide">وصف العقار<textarea id="fDesc" rows="3" maxlength="1000" placeholder="اكتب مميزات العقار وتفاصيله"></textarea></label>
+<label class="fld wide">صور العقار (حتى 8 صور)<input id="fImgs" type="file" accept="image/*" multiple></label>
+<div class="thumbs wide" id="fThumbs" hidden></div>
+</div></fieldset>
+
+<fieldset><legend>بيانات المعلن</legend><div class="fgrid">
+<div class="wide"><p class="by" id="fBy"></p><p class="hint">تُؤخذ من حسابك تلقائياً. لتغييرها اختر «تعديل البيانات» في حسابي.</p></div>
+</div></fieldset>
+
+<fieldset><legend>بيانات الترخيص ورخص العقار</legend><div class="fgrid">
+<label class="fld"><span>رقم ترخيص الإعلان <b class="req">*</b></span><input id="fAdLic" inputmode="numeric" maxlength="15" placeholder="أرقام فقط"></label>
+<label class="fld"><span>تاريخ انتهاء الترخيص <b class="req">*</b></span><input id="fLicEnd" type="date"></label>
+<label class="fld wide"><span>رقم صك الملكية <b class="req">*</b></span><input id="fDeed" inputmode="numeric" maxlength="15" placeholder="أرقام فقط" aria-describedby="fDeedHint"></label>
+<p class="hint wide" id="fDeedHint">يظهر للزوار آخر 4 أرقام من الصك فقط.</p>
+<label class="fld" id="wPermit"><span>رقم رخصة البناء <b class="req">*</b></span><input id="fPermit" maxlength="25"></label>
+<label class="fld" id="wOccup">رقم شهادة الإشغال<input id="fOccup" maxlength="25" placeholder="إن وجدت"></label>
+</div></fieldset>
+
+<fieldset><legend>حالة العقار</legend><div class="fgrid">
+<label class="fld"><span>حالة العقار <b class="req">*</b></span><select id="fCond"></select></label>
+<label class="fld"><span>الإشغال <b class="req">*</b></span><select id="fAvail"></select></label>
+<label class="fld"><span>الاستخدام <b class="req">*</b></span><select id="fUse"></select></label>
+<label class="fld" id="wAge">عمر العقار (سنة)<input id="fAge" type="number" inputmode="numeric" min="0" placeholder="0 = جديد"></label>
+<label class="fld wide" id="wLien"><span>هل على العقار رهن أو قيد؟ <b class="req">*</b></span><select id="fLien"></select></label>
+</div></fieldset>
+
+<fieldset><legend>تفاصيل الموقع</legend><div class="fgrid">
+<label class="fld">المنطقة<select id="fRegion"></select></label>
+<label class="fld">المحافظة<select id="fCity"></select></label>
+<label class="fld wide"><span>الحي <b class="req">*</b></span><input id="fDist" list="fDists" autocomplete="off" placeholder="اختر من القائمة أو اكتب اسم الحي"><datalist id="fDists"></datalist></label>
+<label class="fld">اسم الشارع<input id="fStreetName" maxlength="60"></label>
+<label class="fld">عرض الشارع (م)<input id="fStreet" type="number" inputmode="numeric" min="1"></label>
+<label class="fld wide">الواجهة<select id="fFace"></select></label>
+<label class="fld">رقم المخطط<input id="fPlan" maxlength="30"></label>
+<label class="fld">رقم القطعة<input id="fPlot" maxlength="30"></label>
+<div class="wide"><button type="button" class="pill" id="fGeo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>حدد موقع العقار على الخريطة</button><p class="hint" id="fGeoMsg" role="status">بدون تحديد يظهر موقع تقريبي للحي أو المحافظة.</p></div>
+</div></fieldset>
+<p class="hint">راجع البيانات قبل النشر. لا يمكن تعديل الإعلان بعد نشره.</p>
+<div class="act"><button type="button" id="cancel">إلغاء</button><button type="button" class="ok" id="save">انشر الإعلان</button></div>
+</dialog>
+
+<dialog class="modal" id="ldlg" aria-labelledby="ldlgTitle">
+<h2 id="ldlgTitle">الدخول برقم الجوال</h2>
+<p class="hint" id="lHint" role="status"></p>
+<fieldset><legend id="lLegend">رقم الجوال</legend><div class="fgrid">
+<label class="fld wide" id="wLPhone">رقم الجوال<input id="lPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx"></label>
+<label class="fld wide" id="wLCode" hidden>رمز التحقق<input id="lCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 أرقام"></label>
+<div class="wide" id="wLAgain" hidden><button type="button" class="pill" id="lAgain">غيّر الرقم أو أعد إرسال الرمز</button></div>
+</div></fieldset>
+<p class="hint agree">بالمتابعة توافق على <a href="terms.html" target="_blank">الشروط والأحكام</a>، وتقرّ باطلاعك على <a href="privacy.html" target="_blank">سياسة الخصوصية</a>.</p>
+<div class="act"><button type="button" id="lCancel">إلغاء</button><button type="button" class="ok" id="lSend">أرسل الرمز</button></div>
+</dialog>
+
+<dialog class="modal" id="rdlg" aria-labelledby="rdlgTitle">
+<h2 id="rdlgTitle"></h2>
+<p class="hint">الخانات التي عليها <b class="req">*</b> مطلوبة. الاسم والأرقام والسجلات تظهر للزوار.</p>
+
+<fieldset><legend>المعلومات</legend><div class="fgrid">
+<label class="fld wide"><span><span id="rNameLbl"></span> <b class="req">*</b></span><input id="rName" maxlength="60"></label>
+<label class="fld wide" id="wSpec"><span>التخصص <b class="req">*</b></span><select id="rSpec"></select></label>
+<label class="fld wide">نبذة تعريفية<textarea id="rAbout" rows="2" maxlength="300"></textarea></label>
+</div></fieldset>
+
+<fieldset id="wDocs"><legend>السجلات والتراخيص</legend><div class="fgrid">
+<label class="fld wide" id="wCr"><span>رقم السجل التجاري <b class="req">*</b></span><input id="rCr" inputmode="numeric" maxlength="10" placeholder="10 أرقام"></label>
+<label class="fld wide"><span>رقم رخصة فال <b class="req" id="rFalReq">*</b></span><input id="rFal" inputmode="numeric" maxlength="15" placeholder="أرقام فقط"></label>
+</div></fieldset>
+
+<fieldset><legend>أرقام التواصل</legend><div class="fgrid">
+<label class="fld wide"><span>رقم الجوال (رقم دخولك الموثّق)</span><input id="rPhone" type="tel" readonly></label>
+<label class="fld">رقم الواتساب إذا مختلف<input id="rWa" type="tel" inputmode="tel" placeholder="05xxxxxxxx"></label>
+<label class="fld">رقم آخر أو ثابت<input id="rPhone2" type="tel" inputmode="tel" maxlength="16"></label>
+</div></fieldset>
+
+<fieldset><legend>الموقع</legend><div class="fgrid">
+<label class="fld">المنطقة<select id="rRegion"></select></label>
+<label class="fld">المحافظة<select id="rCity"></select></label>
+<label class="fld wide"><span>الحي <b class="req" id="rDistReq">*</b></span><input id="rDist" list="rDists" autocomplete="off" placeholder="اختر من القائمة أو اكتب اسم الحي"><datalist id="rDists"></datalist></label>
+<div class="wide" id="wGeo"><button type="button" class="pill" id="rGeo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>حدد موقع المقر على الخريطة</button><p class="hint" id="rGeoMsg" role="status">بدون تحديد يظهر موقع تقريبي للحي أو المحافظة.</p></div>
+</div></fieldset>
+<div class="act"><button type="button" id="rCancel">إلغاء</button><button type="button" class="ok" id="rSave"></button></div>
+</dialog>
+
+<dialog class="modal" id="pdlg" aria-labelledby="pdlgTitle">
+<h2 id="pdlgTitle">أضف مشروع</h2>
+<p class="by">يُنشر باسم: <b id="jBy"></b></p>
+<p class="hint">الخانات التي عليها <b class="req">*</b> مطلوبة.</p>
+
+<fieldset><legend>بيانات المشروع</legend><div class="fgrid">
+<label class="fld wide"><span>اسم المشروع <b class="req">*</b></span><input id="jTitle" maxlength="90"></label>
+<label class="fld"><span>نوع الوحدات <b class="req">*</b></span><select id="jType"></select></label>
+<label class="fld"><span>عدد الوحدات <b class="req">*</b></span><input id="jUnits" type="number" inputmode="numeric" min="1"></label>
+<label class="fld wide"><span>السعر يبدأ من (ريال) <b class="req">*</b></span><input id="jPrice" type="number" inputmode="numeric" min="1"></label>
+<label class="fld"><span>المساحة من (م²) <b class="req">*</b></span><input id="jA0" type="number" inputmode="numeric" min="1"></label>
+<label class="fld">المساحة إلى (م²)<input id="jA1" type="number" inputmode="numeric" min="1"></label>
+<label class="fld wide">وصف المشروع<textarea id="jDesc" rows="3" maxlength="1000"></textarea></label>
+<label class="fld wide">صور المشروع (حتى 8 صور)<input id="jImgs" type="file" accept="image/*" multiple></label>
+<div class="thumbs wide" id="jThumbs" hidden></div>
+</div></fieldset>
+
+<fieldset><legend>حالة المشروع والترخيص</legend><div class="fgrid">
+<label class="fld wide"><span>حالة المشروع <b class="req">*</b></span><select id="jStatus"></select></label>
+<label class="fld" id="wDone"><span>نسبة الإنجاز (٪) <b class="req">*</b></span><input id="jDone" type="number" inputmode="numeric" min="0" max="99"></label>
+<label class="fld"><span><span id="jYearLbl">سنة التسليم المتوقعة</span> <b class="req">*</b></span><input id="jYear" type="number" inputmode="numeric"></label>
+<label class="fld wide"><span>رقم ترخيص المشروع <b class="req" id="jLicReq">*</b></span><input id="jLic" inputmode="numeric" maxlength="15" placeholder="أرقام فقط"></label>
+</div></fieldset>
+
+<fieldset><legend>مميزات المشروع</legend><div class="fgrid">
+<div class="kinds wide" id="jFeats"></div>
+<label class="fld wide">مميزات أخرى<input id="jMore" maxlength="150" placeholder="افصل بينها بفاصلة"></label>
+</div></fieldset>
+
+<fieldset><legend>موقع المشروع</legend><div class="fgrid">
+<label class="fld">المنطقة<select id="jRegion"></select></label>
+<label class="fld">المحافظة<select id="jCity"></select></label>
+<label class="fld wide"><span>الحي <b class="req">*</b></span><input id="jDist" list="jDists" autocomplete="off" placeholder="اختر من القائمة أو اكتب اسم الحي"><datalist id="jDists"></datalist></label>
+<div class="wide"><button type="button" class="pill" id="jGeo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>حدد موقع المشروع على الخريطة</button><p class="hint" id="jGeoMsg" role="status">بدون تحديد يظهر موقع تقريبي للحي أو المحافظة.</p></div>
+</div></fieldset>
+<div class="act"><button type="button" id="jCancel">إلغاء</button><button type="button" class="ok" id="jSave">انشر المشروع</button></div>
+</dialog>
+
+<dialog class="modal" id="vdlg" aria-labelledby="vdlgTitle">
+<h2 id="vdlgTitle"></h2>
+<fieldset><legend>تقييمك <b class="req">*</b></legend>
+<div class="vstars" id="vStars" role="radiogroup" aria-label="عدد النجوم"></div>
+<p id="vWord" role="status"></p>
+</fieldset>
+<div class="fgrid">
+<label class="fld wide" id="wVName">اسمك كما يظهر مع التقييم <b class="req">*</b><input id="vName" maxlength="60" autocomplete="name" placeholder="مثل: أبو خالد"></label>
+<label class="fld wide">تعليقك (اختياري)<textarea id="vText" rows="4" maxlength="500" placeholder="كيف كان تعاملك معه؟"></textarea></label>
+</div>
+<p class="hint">اكتب تجربتك الفعلية بأسلوب محترم. الإدارة تخفي التقييم المسيء أو غير الحقيقي. رقم جوالك ما يظهر لأحد.</p>
+<div class="act"><button type="button" id="vCancel">إلغاء</button><button type="button" class="ok" id="vSend">انشر التقييم</button></div>
+</dialog>
+
+<dialog class="modal mapdlg" id="mdlg" aria-labelledby="mdlgTitle">
+<h2 id="mdlgTitle">حدد الموقع على الخريطة</h2>
+<p class="hint">اضغط على مكان العقار، واسحب العلامة إذا احتاجت. كبّر الخريطة للدقة.</p>
+<div class="pickmap" id="pickMap" dir="ltr"></div>
+<button type="button" class="pill" id="mMe"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg>موقعي الحالي</button>
+<p class="hint" id="mMsg" role="status"></p>
+<div class="act"><button type="button" id="mCancel">إلغاء</button><button type="button" class="ok" id="mOk">اعتمد الموقع</button></div>
+</dialog>
+<dialog class="zoom" id="zoom" aria-label="عرض الصورة"><button id="zoomX" aria-label="إغلاق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><img id="zoomImg" alt=""></dialog>
+
+<div class="toast" id="toast" popover="manual" role="status"></div>
+<p class="netbar" id="netBar" role="status" hidden>انقطع الإنترنت. تقدر تتصفح اللي تحمّل، ونحدّث الإعلانات لما يرجع الاتصال.</p>
+<dialog class="modal cmpdlg" id="cmpdlg" aria-labelledby="cmpTitle">
+<h2 id="cmpTitle" tabindex="-1">مقارنة الإعلانات</h2>
+<p class="hint" id="cmpMix" hidden>تقارن إعلانات بيع وإيجار معاً، فأسعارها ما تنقارن مباشرة.</p>
+<div class="cmpwrap" id="cmpOut" tabindex="0" role="region" aria-label="جدول المقارنة، يتحرك يميناً ويساراً"></div>
+<p class="hint">البيانات كتبها المعلنون، ولم تتحقق منها سكنى. «الأقل» بين الإعلانات المتاحة فقط.</p>
+<div class="act"><button type="button" id="cmpClose">إغلاق</button></div>
+</dialog>
+
+<script src="js/vendor/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/places.js"></script>
+<script src="js/districts.js"></script>
+<script src="js/data.js"></script>
+<script src="js/photos.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/map.js"></script>
+<script src="js/db.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
